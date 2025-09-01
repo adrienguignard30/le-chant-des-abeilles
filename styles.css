@@ -1,0 +1,209 @@
+:root {
+    --color-honey: #FFC900;
+    --color-dark: #3F3C2C;
+    --color-green: #6C8E4E;
+    --color-light: #F8F5E8;
+    --font-heading: 'Merriweather', serif;
+    --font-body: 'Roboto', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.6;
+    color: var(--color-dark);
+    background-color: var(--color-light);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Bannière vidéo animée */
+.hero-header {
+    height: 60vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    color: #fff; /* Pour un meilleur contraste sur la vidéo */
+}
+
+#hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: 1;
+    transform: translateX(-50%) translateY(-50%);
+    background-size: cover;
+    filter: brightness(0.7); /* Assombrit légèrement la vidéo pour la lisibilité du texte */
+}
+
+.header-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 201, 0, 0.5); /* Overlay plus transparent pour laisser voir la vidéo */
+    z-index: 2;
+    animation: pulse-overlay 10s infinite;
+}
+
+@keyframes pulse-overlay {
+    0% { background-color: rgba(255, 201, 0, 0.5); }
+    50% { background-color: rgba(255, 201, 0, 0.65); }
+    100% { background-color: rgba(255, 201, 0, 0.5); }
+}
+
+.hero-header h1, .hero-header p {
+    position: relative;
+    z-index: 3; /* Au-dessus de l'overlay */
+    color: var(--color-dark); /* Texte sombre sur fond clair de l'overlay */
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.4); /* Ombre plus prononcée pour la lisibilité */
+}
+
+.hero-header h1 {
+    font-family: var(--font-heading);
+    font-size: 4.5em; /* Un peu plus grand */
+    margin-bottom: 10px;
+}
+
+.hero-header .tagline {
+    font-size: 1.6em; /* Un peu plus grand */
+    font-weight: 300;
+}
+
+/* Sections de contenu */
+main section {
+    padding: 80px 0;
+    text-align: center;
+}
+
+h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: var(--color-green);
+    position: relative;
+    display: inline-block;
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 60%;
+    height: 3px;
+    background-color: var(--color-honey);
+    margin: 10px auto 0;
+}
+
+/* Grille des produits */
+#products {
+    background-color: #fff;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.product-item {
+    background-color: var(--color-light);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: transform 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-item:hover {
+    transform: translateY(-5px);
+}
+
+.product-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.product-item .product-info {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-item h3 {
+    font-size: 1.5em;
+    margin: 0 0 5px;
+    color: var(--color-dark);
+}
+
+.product-item .description {
+    font-style: italic;
+    font-size: 0.9em;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.product-item .price-grammage {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: var(--color-green);
+    margin: 0;
+}
+
+/* Animation au scroll */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    font-size: 0.9em;
+}
+
+/* Contact icons */
+#contact p {
+    margin-bottom: 10px;
+}
+
+#contact i {
+    color: var(--color-honey);
+    margin-right: 10px;
+}
+
+/* Pour les petits écrans */
+@media (max-width: 600px) {
+    .hero-header h1 { font-size: 3em; }
+    .hero-header .tagline { font-size: 1.2em; }
+    h2 { font-size: 2em; }
+}
